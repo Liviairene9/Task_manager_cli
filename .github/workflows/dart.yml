@@ -1,0 +1,31 @@
+name: Dart CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer le SDK Dart
+        uses: dart-lang/setup-dart@v1
+
+      - name: Installer les dépendances
+        run: dart pub get
+
+      - name: Vérifier le formatage
+        run: dart format --output=none .
+        continue-on-error: true
+
+      - name: Analyser le code
+        run: dart analyze
+
+      - name: Lancer les tests
+        run: dart test

@@ -1,0 +1,22 @@
+# Règles d'analyse statique du projet.
+# Basées sur le jeu de règles officiel recommandé par l'équipe Dart,
+# avec quelques règles supplémentaires activées manuellement.
+include: package:lints/recommended.yaml
+
+analyzer:
+  errors:
+    # On traite les imports inutilisés comme des erreurs, pas de simples avertissements.
+    unused_import: error
+    unused_local_variable: error
+    # UrgentTask et RecurringTask utilisent volontairement un appel super(...)
+    # explicite (et non la syntaxe raccourcie super.xxx) car elles forcent
+    # certaines valeurs (ex: priority: Priority.high pour UrgentTask) plutôt
+    # que de les transmettre telles quelles depuis l'appelant.
+    use_super_parameters: ignore
+
+linter:
+  rules:
+    - prefer_single_quotes
+    - prefer_final_locals
+    - prefer_final_fields
+    - unnecessary_this
